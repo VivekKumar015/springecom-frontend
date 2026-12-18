@@ -1,0 +1,257 @@
+
+/* ===============================
+   TELUSKO NAVBAR
+================================ */
+
+.telusko-navbar {
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(15px);
+  padding: 12px 0;
+  border-bottom: 1px solid #eef0f5;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  z-index: 1050;
+}
+
+/* Brand */
+
+.telusko-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #172554 !important;
+}
+
+.telusko-logo {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #7c3aed);
+  font-size: 19px;
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+.brand-dot {
+  color: #2563eb;
+}
+
+/* Navigation Links */
+
+.telusko-link {
+  color: #475569 !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 14px !important;
+  border-radius: 9px;
+  transition: all 0.25s ease;
+}
+
+.telusko-link:hover,
+.telusko-link.active {
+  color: #2563eb !important;
+  background: #eff6ff;
+}
+
+/* Right Side Actions */
+
+.telusko-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Search Bar */
+
+.telusko-search {
+  display: flex;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 30px;
+  padding: 5px 6px 5px 14px;
+  transition: all 0.25s ease;
+}
+
+.telusko-search:focus-within {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.telusko-search i {
+  color: #64748b;
+}
+
+.telusko-search input {
+  width: 140px;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: #334155;
+}
+
+.telusko-search button {
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: white;
+  padding: 8px 17px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: 600;
+  transition: 0.25s;
+}
+
+.telusko-search button:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+}
+
+/* Cart */
+
+.telusko-cart {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  position: relative;
+  text-decoration: none;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+.telusko-cart:hover {
+  color: #2563eb;
+}
+
+.telusko-cart i {
+  font-size: 21px;
+}
+
+.telusko-cart-count {
+  position: absolute;
+  top: -10px;
+  left: 12px;
+  background: #2563eb;
+  color: white;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Login / Register */
+
+.telusko-auth,
+.telusko-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.telusko-login,
+.telusko-register,
+.telusko-logout {
+  text-decoration: none;
+  padding: 9px 17px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.telusko-login {
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.telusko-login:hover {
+  background: #eff6ff;
+}
+
+.telusko-register {
+  color: white;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  border: 1px solid transparent;
+}
+
+.telusko-register:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+/* Logged In User */
+
+.telusko-greeting {
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.telusko-admin {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.telusko-logout {
+  background: white;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+}
+
+.telusko-logout:hover {
+  background: #fef2f2;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 991px) {
+
+  .telusko-navbar {
+    padding: 10px 0;
+  }
+
+  .navbar-collapse {
+    padding: 18px 5px;
+  }
+
+  .telusko-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    margin-top: 15px;
+  }
+
+  .telusko-search input {
+    width: 100%;
+  }
+
+  .telusko-cart {
+    padding: 5px;
+  }
+
+  .telusko-auth,
+  .telusko-user {
+    flex-wrap: wrap;
+  }
+
+  .telusko-link {
+    margin: 3px 0;
+  }
+}
