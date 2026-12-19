@@ -30,7 +30,7 @@ const attachAuth = (instance) => {
       if (status === 401 && !isAuthCall) {
         clearAuth();
         if (window.location.pathname !== "/login") {
-          window.location.assign("/login");
+          window.location.replace("/login");
         }
       }
       return Promise.reject(error);

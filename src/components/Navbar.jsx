@@ -71,132 +71,13 @@ const Navbar = () => {
   };
 
   const handleLogout = () => {
-    logout();
-    // full reload so the in-memory cart and all state start clean
-    window.location.assign("/login");
+    logout(); // clears the token, the user and the cart
+    // replace: the logged-in page is removed from the browser history,
+    // so the Back button can not bring it back
+    navigate("/login", { replace: true });
   };
 
   return (
-    // <nav className="navbar navbar-expand-lg fixed-top bg-white shadow-sm" ref={navbarRef}>
-    //   <div className="container-fluid">
-    //     <Link className="navbar-brand" to="/" onClick={closeMenu}>
-    //       Telusko
-    //     </Link>
-
-    //     <button
-    //       className="navbar-toggler"
-    //       type="button"
-    //       onClick={() => setIsNavCollapsed(!isNavCollapsed)}
-    //       aria-controls="navbarSupportedContent"
-    //       aria-expanded={!isNavCollapsed}
-    //       aria-label="Toggle navigation"
-    //     >
-    //       <span className="navbar-toggler-icon"></span>
-    //     </button>
-
-    //     <div
-    //       className={`${isNavCollapsed ? "collapse" : ""} navbar-collapse`}
-    //       id="navbarSupportedContent"
-    //     >
-    //       <ul className="navbar-nav me-auto mb-2 mb-lg-0">
-    //         <li className="nav-item">
-    //           <NavLink end className="nav-link" to="/" onClick={closeMenu}>
-    //             Home
-    //           </NavLink>
-    //         </li>
-
-    //         {/* admin only */}
-    //         {isAdmin && (
-    //           <li className="nav-item">
-    //             <NavLink className="nav-link" to="/add_product" onClick={closeMenu}>
-    //               Add Product
-    //             </NavLink>
-    //           </li>
-    //         )}
-
-    //         <li className="nav-item">
-    //           <NavLink className="nav-link" to="/askai" onClick={closeMenu}>
-    //             Ask AI
-    //           </NavLink>
-    //         </li>
-
-    //         {isAuthenticated && (
-    //           <li className="nav-item">
-    //             <NavLink className="nav-link" to="/orders" onClick={closeMenu}>
-    //               {isAdmin ? "All Orders" : "My Orders"}
-    //             </NavLink>
-    //           </li>
-    //         )}
-    //       </ul>
-
-    //       <div className="d-flex align-items-center flex-wrap">
-    //         {/* only logged-in users have a cart */}
-    //         {isAuthenticated && (
-    //           <Link to="/cart" className="nav-link text-dark me-3" onClick={closeMenu}>
-    //             <i className="bi bi-cart me-1"></i>
-    //             Cart
-    //             {cartCount > 0 && (
-    //               <span className="badge rounded-pill bg-primary ms-1">{cartCount}</span>
-    //             )}
-    //           </Link>
-    //         )}
-
-    //         {!hideSearch && (
-    //           <form className="d-flex" role="search" onSubmit={handleSubmit} id="searchForm">
-    //             <input
-    //               className="form-control me-2"
-    //               type="search"
-    //               placeholder="type to search"
-    //               aria-label="Search"
-    //               value={input}
-    //               onChange={(e) => setInput(e.target.value)}
-    //             />
-    //             {isLoading ? (
-    //               <button className="btn btn-outline-success" type="button" disabled>
-    //                 <span className="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
-    //                 <span className="visually-hidden">Loading...</span>
-    //               </button>
-    //             ) : (
-    //               <button className="btn btn-outline-success" type="submit">
-    //                 Search
-    //               </button>
-    //             )}
-    //           </form>
-    //         )}
-
-    //         {isAuthenticated ? (
-    //           <div className="d-flex align-items-center ms-3">
-    //             <span className="me-2 small">
-    //               Hi, {user.name}
-    //               {isAdmin && <span className="badge bg-danger ms-1">Admin</span>}
-    //             </span>
-    //             <button className="btn btn-outline-secondary btn-sm" onClick={handleLogout}>
-    //               Logout
-    //             </button>
-    //           </div>
-    //         ) : (
-    //           <div className="d-flex gap-2 ms-3">
-    //             <Link className="btn btn-outline-primary btn-sm" to="/login" onClick={closeMenu}>
-    //               Login
-    //             </Link>
-    //             <Link className="btn btn-primary btn-sm" to="/register" onClick={closeMenu}>
-    //               Register
-    //             </Link>
-    //           </div>
-    //         )}
-
-    //         {searchMessage && (
-    //           <div className="alert alert-warning position-absolute mt-2" style={{ top: "100%", zIndex: 1000 }}>
-    //             {searchMessage}
-    //           </div>
-    //         )}
-    //       </div>
-    //     </div>
-    //   </div>
-    // </nav>
-
-
-
 <nav className="navbar navbar-expand-lg fixed-top telusko-navbar" ref={navbarRef}>
   <div className="container-fluid px-lg-5">
 

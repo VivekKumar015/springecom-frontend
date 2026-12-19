@@ -55,7 +55,7 @@ function AskAi() {
   async function processMessageToChatGPT(chatMessage) {
     const token = getStoredToken();
     if (!token) {
-      window.location.assign("/login");
+      window.location.replace("/login");
       throw new Error("Please log in to use the AI assistant.");
     }
 
@@ -70,7 +70,7 @@ function AskAi() {
     if (!response.ok) {
       if (response.status === 401) {
         clearAuth();
-        window.location.assign("/login");
+        window.location.replace("/login");
         throw new Error("Your session has expired. Please log in again.");
       }
 
