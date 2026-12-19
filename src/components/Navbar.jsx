@@ -205,7 +205,7 @@ const Navbar = () => {
       <span className="telusko-logo">
         <i className="bi bi-bag-heart-fill"></i>
       </span>
-      Telusko<span className="brand-dot">.</span>
+      ShopLivo<span className="brand-dot">.</span>
     </Link>
 
     {/* Mobile Toggle */}
